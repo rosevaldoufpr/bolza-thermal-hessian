@@ -1,0 +1,11 @@
+{
+  "title": "Thermal Hessian of the Bolza surface: certified computation",
+  "upload_type": "software",
+  "description": "Code and data for the paper 'Is the most symmetric genus-two surface a thermal minimum? A certified answer from the Selberg trace formula'. Geodesic enumeration, Selberg trace formula evaluation and an interval-arithmetic certificate of the signs of the thermal Hessians at the Bolza surface.",
+  "creators": [
+    {"name": "de Oliveira, Rosevaldo", "affiliation": "Universidade Federal do Paraná (UFPR)"}
+  ],
+  "license": "MIT",
+  "keywords": ["Bolza surface", "Selberg trace formula", "finite temperature", "interval arithmetic", "spectral geometry"],
+  "access_right": "open"
+}
