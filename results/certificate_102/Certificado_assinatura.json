@@ -1,0 +1,167 @@
+{
+ "L1": 12.02,
+ "LM": 14.4,
+ "X": 120.0,
+ "c": {
+  "F_A": 8.08427163175921,
+  "F_B": 15.92833467422933
+ },
+ "certificados": {
+  "theta=0.5_F": {
+   "F_A": {
+    "H_exato_ate_L1": [
+     -0.0011696109717771934,
+     -0.0011696109717771934
+    ],
+    "correcao_max": 0.0004635528078287198,
+    "H_cota_superior": -0.0007060581639484736,
+    "sinal_certificado": "H_F < 0"
+   },
+   "F_B": {
+    "H_exato_ate_L1": [
+     -0.0010808572540864129,
+     -0.0010808572540864129
+    ],
+    "correcao_max": 0.0009133320351666389,
+    "H_cota_superior": -0.00016752521891977398,
+    "sinal_certificado": "H_F < 0"
+   },
+   "sinais_psi_ok": true,
+   "faixa_media": 2.7372961150250045e-05,
+   "comprimentos_faixa_media": 159,
+   "cauda": 0.0006931837751692172,
+   "largura_tubo": 0.5,
+   "resto_alem_X": 1.337858573500988e-32
+  },
+  "theta=0.5_S": {
+   "F_A": {
+    "H_exato_ate_L1": [
+     0.0075969943851682195,
+     0.0075969943851682195
+    ],
+    "correcao_max": 0.0012033032914100456,
+    "H_cota_inferior": 0.006393691093758174,
+    "sinal_certificado": "H_S > 0"
+   },
+   "F_B": {
+    "H_exato_ate_L1": [
+     0.007472185087487478,
+     0.007472185087487478
+    ],
+    "correcao_max": 0.0023708527389016097,
+    "H_cota_inferior": 0.005101332348585869,
+    "sinal_certificado": "H_S > 0"
+   },
+   "sinais_psi_ok": true,
+   "faixa_media": 7.310871694107239e-05,
+   "comprimentos_faixa_media": 159,
+   "cauda": 0.0017973325312138151,
+   "largura_tubo": 0.5,
+   "resto_alem_X": 2.900739494382912e-32
+  },
+  "theta=0.75_F": {
+   "F_A": {
+    "H_exato_ate_L1": [
+     -0.003281005361144666,
+     -0.003281005361144666
+    ],
+    "correcao_max": 0.0007643786299867351,
+    "H_cota_superior": -0.0025166267311579307,
+    "sinal_certificado": "H_F < 0"
+   },
+   "F_B": {
+    "H_exato_ate_L1": [
+     -0.003198723256907238,
+     -0.003198723256907238
+    ],
+    "correcao_max": 0.0015060452185236847,
+    "H_cota_superior": -0.0016926780383835535,
+    "sinal_certificado": "H_F < 0"
+   },
+   "sinais_psi_ok": true,
+   "faixa_media": 4.56501393049889e-05,
+   "comprimentos_faixa_media": 159,
+   "cauda": 0.0011425169079736766,
+   "largura_tubo": 0.5,
+   "resto_alem_X": 2.063043447096716e-32
+  },
+  "theta=0.75_S": {
+   "F_A": {
+    "H_exato_ate_L1": [
+     0.008793999369155509,
+     0.008793999369155509
+    ],
+    "correcao_max": 0.0012033032914224794,
+    "H_cota_inferior": 0.007590696077733029,
+    "sinal_certificado": "H_S > 0"
+   },
+   "F_B": {
+    "H_exato_ate_L1": [
+     0.008892027905104644,
+     0.008892027905104644
+    ],
+    "correcao_max": 0.0023708527389261084,
+    "H_cota_inferior": 0.006521175166178536,
+    "sinal_certificado": "H_S > 0"
+   },
+   "sinais_psi_ok": true,
+   "faixa_media": 7.310871695616905e-05,
+   "comprimentos_faixa_media": 159,
+   "cauda": 0.0017973325312180461,
+   "largura_tubo": 0.5,
+   "resto_alem_X": 2.900739494382912e-32
+  },
+  "theta=1.0_F": {
+   "F_A": {
+    "H_exato_ate_L1": [
+     -0.005489224524645234,
+     -0.005489224524645234
+    ],
+    "correcao_max": 0.0010652044521449271,
+    "H_cota_superior": -0.004424020072500307,
+    "sinal_certificado": "H_F < 0"
+   },
+   "F_B": {
+    "H_exato_ate_L1": [
+     -0.005433990899333421,
+     -0.005433990899333421
+    ],
+    "correcao_max": 0.0020987584018810784,
+    "H_cota_superior": -0.0033352324974523424,
+    "sinal_certificado": "H_F < 0"
+   },
+   "sinais_psi_ok": true,
+   "faixa_media": 6.392731745995028e-05,
+   "comprimentos_faixa_media": 159,
+   "cauda": 0.0015918500407781882,
+   "largura_tubo": 0.5,
+   "resto_alem_X": 2.788228320692444e-32
+  },
+  "theta=1.0_S": {
+   "F_A": {
+    "H_exato_ate_L1": [
+     0.008846044923521208,
+     0.008846044923521208
+    ],
+    "correcao_max": 0.0012033032914224816,
+    "H_cota_inferior": 0.007642741632098726,
+    "sinal_certificado": "H_S > 0"
+   },
+   "F_B": {
+    "H_exato_ate_L1": [
+     0.008957849542282207,
+     0.008957849542282207
+    ],
+    "correcao_max": 0.0023708527389261127,
+    "H_cota_inferior": 0.006586996803356095,
+    "sinal_certificado": "H_S > 0"
+   },
+   "sinais_psi_ok": true,
+   "faixa_media": 7.310871695617241e-05,
+   "comprimentos_faixa_media": 159,
+   "cauda": 0.0017973325312180461,
+   "largura_tubo": 0.5,
+   "resto_alem_X": 2.900739494382912e-32
+  }
+ }
+}

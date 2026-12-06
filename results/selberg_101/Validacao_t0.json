@@ -1,0 +1,56 @@
+[
+ {
+  "theta": 0.5,
+  "obs": "F",
+  "espectral": -0.040137284991600915,
+  "identidade": -0.03443077429122805,
+  "geodesico": -0.005706256244850714,
+  "diferenca": -2.544555221476591e-07,
+  "Phi_no_ultimo_autovalor": -5.883817461602175e-16
+ },
+ {
+  "theta": 0.5,
+  "obs": "S",
+  "espectral": 0.39519254728945297,
+  "identidade": 0.37042202314450573,
+  "geodesico": 0.024770203975894117,
+  "diferenca": 3.20169053120295e-07,
+  "Phi_no_ultimo_autovalor": 4.242976050261824e-14
+ },
+ {
+  "theta": 0.75,
+  "obs": "F",
+  "espectral": -0.27904746008109504,
+  "identidade": -0.2670236693701826,
+  "geodesico": -0.012023890310364334,
+  "diferenca": 9.95994519151222e-08,
+  "Phi_no_ultimo_autovalor": -1.0891403439784913e-10
+ },
+ {
+  "theta": 0.75,
+  "obs": "S",
+  "espectral": 1.72591872136822,
+  "identidade": 1.7004931052669834,
+  "geodesico": 0.025430624940723873,
+  "diferenca": -5.008839487147254e-06,
+  "Phi_no_ultimo_autovalor": 3.5645566367185384e-09
+ },
+ {
+  "theta": 1.0,
+  "obs": "F",
+  "espectral": -1.0306319357549314,
+  "identidade": -1.0122541058207772,
+  "geodesico": -0.01838405280086267,
+  "diferenca": 6.2228667085141576e-06,
+  "Phi_no_ultimo_autovalor": -5.3363350402964224e-08
+ },
+ {
+  "theta": 1.0,
+  "obs": "S",
+  "espectral": 4.586126160370458,
+  "identidade": 4.560757179531007,
+  "geodesico": 0.025443548778658433,
+  "diferenca": -7.456793920671695e-05,
+  "Phi_no_ultimo_autovalor": 1.0028800862685039e-06
+ }
+]

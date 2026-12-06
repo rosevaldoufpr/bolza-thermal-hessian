@@ -1,0 +1,18 @@
+camada 1: 8 novos, total 9, candidatos 8, max dif jatos 0.0e+00, duplicatas 0, 0s
+camada 2: 56 novos, total 65, candidatos 64, max dif jatos 0.0e+00, duplicatas 0, 0s
+camada 3: 392 novos, total 457, candidatos 376, max dif jatos 0.0e+00, duplicatas 0, 0s
+camada 4: 2736 novos, total 3193, candidatos 2728, max dif jatos 0.0e+00, duplicatas 0, 0s
+camada 5: 19096 novos, total 22289, candidatos 18744, max dif jatos 0.0e+00, duplicatas 0, 0s
+camada 6: 132880 novos, total 155169, candidatos 93992, max dif jatos 0.0e+00, duplicatas 0, 1s
+camada 7: 693584 novos, total 848753, candidatos 284728, max dif jatos 0.0e+00, duplicatas 0, 7s
+camada 8: 2023000 novos, total 2871753, candidatos 576545, max dif jatos 0.0e+00, duplicatas 0, 51s
+camada 9: 3520496 novos, total 6392249, candidatos 866873, max dif jatos 0.0e+00, duplicatas 0, 281s
+camada 10: 4027808 novos, total 10420057, candidatos 1059657, max dif jatos 0.0e+00, duplicatas 0, 906s
+camada 11: 3206560 novos, total 13626617, candidatos 1146886, max dif jatos 0.0e+00, duplicatas 0, 1712s
+camada 12: 1822520 novos, total 15449137, candidatos 1170345, max dif jatos 0.0e+00, duplicatas 0, 2214s
+camada 13: 726736 novos, total 16175873, candidatos 1175082, max dif jatos 0.0e+00, duplicatas 0, 2392s
+camada 14: 199936 novos, total 16375809, candidatos 1176009, max dif jatos 0.0e+00, duplicatas 0, 2437s
+camada 15: 36512 novos, total 16412321, candidatos 1176009, max dif jatos 0.0e+00, duplicatas 0, 2444s
+camada 16: 3744 novos, total 16416065, candidatos 1176009, max dif jatos 0.0e+00, duplicatas 0, 2445s
+camada 17: 160 novos, total 16416225, candidatos 1176009, max dif jatos 0.0e+00, duplicatas 0, 2445s
+ladrilhos 16416225 esperado ~ (cosh D -1)/2 = 16414991.784332631
