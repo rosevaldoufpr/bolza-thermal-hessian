@@ -1,6 +1,3 @@
-%% Entrega 104: reescrita didatica (um artigo so). Nao submetido.
-%% Antes de submeter: trocar ZENODO_DOI (secao Data and code availability).
-%% Para a revista escolhida (J. Phys. A), colar o corpo no modelo oficial da IOP.
 \documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -11,15 +8,17 @@
 \usetikzlibrary{arrows.meta,calc}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
+\usepackage{cite}
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
 \newcommand{\Tr}{\operatorname{tr}}
 
 \title{Is the most symmetric genus-two surface a thermal minimum?\\
 A certified answer from the Selberg trace formula}
-\author{R.~de~Oliveira\thanks{Departamento de F\'isica, Universidade Federal do Paran\'a (UFPR), Curitiba, PR, Brazil. E-mail: rosevaldo.oliveira@ufpr.br}}
-\date{Draft, 6 December 2026}
+\author{R.~de~Oliveira\thanks{Departamento de F\'isica, Universidade Federal do Paran\'a (UFPR), Curitiba, PR, Brazil. E-mail: rosevaldo.oliveira@ufpr.br. ORCID: \href{https://orcid.org/0000-0002-8049-9301}{0000-0002-8049-9301}.}}
+\date{}
 
 \begin{document}
 \maketitle
@@ -30,20 +29,31 @@ closed hyperbolic surface of genus two, held fixed. How does the thermodynamics 
 surface is deformed while its area is kept constant? At the Bolza surface, the most symmetric genus-two
 surface, every such quantity is stationary by symmetry, so the question is whether the Bolza shape is a
 minimum, a maximum or a saddle. We show that the free energy has a strict local maximum and the entropy a
-strict local minimum there, in both independent directions allowed by symmetry, at the three
-temperatures studied and for a range of effective masses of the field. The answer is subtle: sums over the lowest Laplace eigenvalues give the opposite signs,
+strict local minimum there, in both three-dimensional symmetry sectors of the deformation space, at the three
+temperatures studied and for seven effective masses $1\le b\le5$ of the field. The answer is subtle: sums over the lowest Laplace eigenvalues give the opposite signs,
 and the seven-mode truncation even suggests a saddle. The complete answer comes from the Selberg trace
 formula, which trades the slowly converging sum over eigenvalues for a rapidly converging sum over closed
 geodesics. We turn the computation into a proof: the signs are certified by interval arithmetic for the
-$\sim10^5$ shortest geodesics, an analytic bound on the second variation of every geodesic length, and a
-counting bound for the long ones.
+$\sim10^5$ group elements with the shortest axes, an analytic one-sided bound on the second variation of every
+geodesic length, and a counting bound for the long ones.
 \end{abstract}
+
+\noindent\textbf{Keywords:} Bolza surface; Selberg trace formula; spectral geometry; finite-temperature field
+theory; shape Hessian; computer-assisted proof.
+
+\noindent\textbf{Mathematics Subject Classification (2020):} 58J50; 11F72; 81T20; 30F60; 65G20.
+
+\noindent\textbf{Acknowledgements.} The author thanks Andrey Bytsenko, Ant\^onio Edson Gon\c{c}alves and
+B.~M.~Pimentel for useful discussions and comments.
 
 %% =====================================================================
 \section{Introduction}
 
 Quantum fields on spaces with nontrivial topology have been studied for a long time, both as models of finite-size
-and Casimir effects and as a testing ground for the relation between geometry and spectrum~\cite{BCVZ,deO2010}.
+and Casimir effects and as a testing ground for the relation between geometry and spectrum~\cite{DowkerKennedy,BCVZ,EORBZ,Kirsten}. In an earlier preprint (R.~de~Oliveira, 2010,
+\href{https://arxiv.org/abs/1005.3437}{arXiv:1005.3437}), the author studied the dependence of the free energy and entropy of an interacting scalar
+field on temperature and curvature. Here we keep the curvature fixed and determine how the thermal free energy
+and entropy of a free scalar field vary under shape deformations of the Bolza surface.
 Compact hyperbolic spaces are a natural class to consider. They are locally homogeneous, so that local quantities
 such as the curvature are the same everywhere, but globally they come in continuous families: a closed surface of
 genus $g\ge2$ admits a $(6g-6)$-dimensional moduli space of hyperbolic metrics, all with the same area
@@ -61,7 +71,7 @@ and ask whether it is a local minimum, a local maximum or a saddle of these two 
 Symmetry answers half of the question. The orientation-preserving automorphism group of the Bolza surface has
 order 48 and fixes the Bolza point of moduli space, so every quantity built from the spectrum is stationary
 there. For the same reason Bolza, and every quasiplatonic surface, is a critical point of the zeta-regularised
-determinant of the Laplacian~\cite{Strohmaier2016,Kalvin2026}. The type of the critical point is a different
+determinant of the Laplacian~\cite{Strohmaier2016} (see also V.~Kalvin, 2026, \href{https://arxiv.org/abs/2608.01611}{arXiv:2608.01611}). The type of the critical point is a different
 matter, because it depends on the second variation. For the determinant, numerical perturbations in
 Teichm\"uller space indicate a local maximum~\cite{Strohmaier2016}. Bolza is also extremal for geometric
 quantities: its systole (the length of its shortest closed geodesic) is the largest possible in genus
@@ -75,7 +85,7 @@ With the first seven eigenvalues the two independent directions of deformation d
 with nine eigenvalues both directions agree, but with the opposite sign to the true one. The partial sums keep
 changing sign as more eigenvalues are added (Fig.~\ref{fig:partial}), and eigenvalues as large as
 $\lambda\approx40$ still change the result at the level of the final answer. The way out is the Selberg trace
-formula~\cite{Selberg,McKean,Hejhal}, which rewrites the sum over eigenvalues as a sum over closed geodesics. On
+formula~\cite{Selberg,McKean,Hejhal,Hejhal2}, which rewrites the sum over eigenvalues as a sum over closed geodesics. On
 the geodesic side the same second variation converges exponentially fast, and it can be bounded rigorously.
 
 Our results are the following.
@@ -83,9 +93,10 @@ Our results are the following.
 \item At the Bolza surface the thermal free energy has a strict local maximum and the thermal entropy a strict
 local minimum, along both irreducible directions of deformation allowed by symmetry. This is proved for the temperatures $\theta\in\{0.5,0.75,1\}$ and for the
 effective masses $b\in\{1,1.25,1.5,2,3,4,5\}$, in units of the inverse curvature radius
-(Theorems~\ref{thm:main} and~\ref{thm:sweep}).
-\item The proof is a computer-assisted certificate: interval arithmetic for the $10^5$ shortest geodesics, an
-analytic bound on the second variation of every geodesic length, and a counting bound for the long ones. The
+(Theorem~\ref{thm:main}).
+\item The proof is a computer-assisted certificate: an enumeration of the group elements in interval arithmetic,
+interval enclosures for the $\sim10^5$ elements with the shortest axes, an analytic one-sided bound on the
+second variation of every geodesic length, and a counting bound for the long ones. The
 sign of each Hessian is certified with a margin of at least $15\%$ of its central value.
 \item Outside the certified grid, a floating-point computation of the geodesic sum gives the same signs for
 all $0.1\le b\le5$ and the three temperatures. For heavy fields, the sum is dominated by the shortest closed
@@ -97,12 +108,61 @@ the field depends on the shape of space, not that the field would drive the shap
 the temperature-dependent part of the free energy; the vacuum part requires renormalisation and is a separate
 problem.
 
-The paper is organised as follows. Section~\ref{sec:model} sets up the model and the thermal weights.
+The paper is organised as follows. Section~\ref{sec:related} places the work in the context of the literature.
+Section~\ref{sec:model} sets up the model and the thermal weights.
 Section~\ref{sec:shape} explains what a shape Hessian is and why two numbers determine it.
 Section~\ref{sec:trace} recalls the trace formula in the form we need. Section~\ref{sec:results} presents the
-results, including the dependence on the effective mass. Section~\ref{sec:proof} explains why the signs can be
-trusted, and Section~\ref{sec:discussion} discusses what the result does and does not mean. Technical details of
+results, including the dependence on the effective mass. Section~\ref{sec:proof} describes the one-sided bounds that make the
+signs rigorous, and Section~\ref{sec:discussion} discusses what the result does and does not mean. Technical details of
 the certificate are collected in the Appendix.
+
+%% =====================================================================
+\section{Related work}\label{sec:related}
+
+\paragraph{Extremal spectral functionals.} The study of how spectral invariants vary over the moduli space of
+a surface goes back to the work of Osgood, Phillips and Sarnak on extremals of the zeta-regularised
+determinant of the Laplacian~\cite{OPS}. On the space of hyperbolic metrics, Wolpert expressed the variation of
+the Selberg zeta function and of the spectrum through sums over closed geodesics~\cite{Wolpert}, and Fedosova,
+Rowlett and Zhang studied the second variation of $\log Z(s)$ on Teichm\"uller space, in the form of a complex (Levi-type)
+Hessian, and its asymptotics for large~$s$~\cite{FRZ}. Our Hessians are related but different objects: they
+are real Hessians, restricted to the symmetry sectors at one surface, of geodesic sums with thermal rather than
+zeta-function weights, and the question is their sign at fixed parameters, which we bound rather than
+estimate asymptotically.
+
+\paragraph{Bolza as a critical point.} Strohmaier and Uski developed an algorithm for eigenvalues, spectral
+zeta functions and determinants on hyperbolic surfaces~\cite{SU}, and Strohmaier's lecture notes observe that
+Bolza is critical by symmetry and give numerical evidence that it is a local maximum of the
+determinant~\cite{Strohmaier2016}. In two recent preprints, Kalvin studied the spectral determinants of the Bolza surface and the Klein
+quartic (V.~Kalvin, 2026, \href{https://arxiv.org/abs/2608.01611}{arXiv:2608.01611}), and determinants of flat metrics on the bielliptic genus-two
+locus (\href{https://arxiv.org/abs/2608.15752}{arXiv:2608.15752}). The periodic orbits of
+the regular octagon were enumerated by Aurich, Bogomolny and Steiner in the context of quantum
+chaos~\cite{AS,ABS}. These works fix the critical point; the type of the critical point for thermal
+quantities is the question addressed here.
+
+\paragraph{Spectral optimisation in genus two.} Bolza is extremal for several geometric and spectral
+problems: it maximises the systole in genus two~\cite{Schmutz}, and its first eigenvalue, first studied by
+Jenni~\cite{Jenni}, is close to the rigorous upper bounds obtained by the conformal bootstrap~\cite{KMP} and by
+linear programming~\cite{FBP2}; Fortier Bourque and Petri also showed that the Klein quartic maximises
+the multiplicity of the first positive eigenvalue in genus three~\cite{FBP1}. General background on the spectrum and the length spectrum of compact surfaces
+is in~\cite{Huber,Buser}. Our result adds a thermal extremality to this list, and the discussion in
+Section~\ref{sec:discussion} relates its sign to the systolic geodesics.
+
+\paragraph{Fields at finite temperature on hyperbolic spaces.} Thermal quantum fields on static spacetimes
+were set up by Dowker and Kennedy~\cite{DowkerKennedy}. For spatial sections that are compact hyperbolic
+manifolds, the free energy, the Casimir energy and the effective action are expressed through the Selberg trace
+formula and zeta-function regularisation~\cite{BCVZ,EORBZ,Kirsten}; such manifolds are also candidate spatial
+sections in cosmology~\cite{Levin}. The dependence of vacuum (Casimir) energies on the moduli of the
+spatial manifold has been studied for conformal field theories on tori, where modular invariance constrains it,
+and more general closed spatial manifolds are mentioned there as a natural extension; for a free scalar on a
+compact hyperbolic surface the vacuum energy is governed by the Selberg zeta function, and the Bolza surface is
+noted to be an extremum over Teichm\"uller space~\cite{LuoWang}. Our setting differs in the observable
+(thermal rather than vacuum energy), the field theory (a free massive scalar) and the question (the type of
+the critical point), and we do not address the vacuum problem. The 2010 preprint cited in the Introduction used the renormalised free energy on these
+spaces to argue for a preferred curvature; we make no such assumption here, keep the geometry fixed, and use
+only the temperature-dependent part of the free energy.
+
+\paragraph{Validated numerics.} The certificate relies on interval arithmetic~\cite{Tucker,Arb}, combined with
+analytic bounds; Section~\ref{sec:proof} lists the steps that remain in validated floating point.
 
 %% =====================================================================
 \section{The physical model}\label{sec:model}
@@ -112,8 +172,8 @@ We consider a free real scalar field $\phi$ on the ultrastatic spacetime
 M=S^1_\beta\times\mathbb{R}\times X ,
 \end{equation}
 in Euclidean signature, where $S^1_\beta$ is the thermal circle of length $\beta=1/T$, $\mathbb{R}$ is a flat
-direction and $X$ is a closed hyperbolic surface of curvature $-1$. This is the setting studied in~\cite{deO2010}
-and, in greater generality, in~\cite{BCVZ}. Two features distinguish the present work. First, the geometry of
+direction and $X$ is a closed hyperbolic surface of curvature $-1$. This is the setting of the 2010 preprint (\href{https://arxiv.org/abs/1005.3437}{arXiv:1005.3437})
+and, in greater generality, of~\cite{BCVZ}. Two features distinguish the present work. First, the geometry of
 $X$ is a \emph{fixed background}: it is not determined by any gravitational equation, and we vary it only to
 probe how the thermodynamics depends on it. Second, the field is free, so the problem is entirely spectral. All
 lengths are measured in units of the curvature radius of $X$, and $\theta$ denotes the temperature in the same
@@ -126,7 +186,7 @@ product $M$ the scalar curvature is that of $X$, $R=-2$ in our units, so the fie
 \end{equation}
 where $\Delta_X\ge0$ is the Laplacian of $X$. Thus $b^2$ is the effective mass squared in units of the curvature
 radius: the bare mass shifted by the curvature coupling. The same combination governs the one-loop problem of
-the self-interacting field in~\cite{deO2010}, where $m^2$ is replaced by the second derivative of the potential
+the self-interacting field in that preprint, where $m^2$ is replaced by the second derivative of the potential
 at the background field and the spectral parameter is $\delta^2=b^2+\tfrac14$; the same $\delta$ sets the decay of the
 geodesic weights in Sec.~\ref{sec:trace}. We require $b^2>0$, so that the constant mode on $X$ is massive and the
 thermal sums are infrared finite. The value $b=1$ used throughout is a representative choice, not a value forced
@@ -173,10 +233,14 @@ Explicitly, with $C=3+2\sqrt2$, $S^2=C^2-1$ and $D=S^2\sqrt2/2$,
 F_A:&\quad \cosh d(o,V_k)=C+(-1)^kSt+Ct^2,\qquad \cosh d(V_k,V_{k+1})=2C-1+2Ct^2,\\
 F_B:&\quad \cosh d(o,V_k)=C+\tfrac{S^2}{4}t^2,\qquad \cosh d(V_k,V_{k+1})=2C-1+(-1)^kDt+\tfrac{S^2(1+\sqrt2)}{2}t^2.
 \end{align*}
-The second-order terms are chosen so that the angles around the centre and around the single vertex of the
-glued surface still add up to $2\pi$, up to an error of order $t^3$; we verified this symbolically. Each $X_t$
-is therefore, to the order that matters for second derivatives, a smooth hyperbolic surface. Its area stays
-$4\pi$ for every $t$, so the deformation changes only the shape.
+These polynomial families are the second-order jets of exact one-parameter families of hyperbolic octagons
+with the same gluing. In $F_A$ the eight triangles $(o,V_k,V_{k+1})$ keep the angle $\pi/4$ at $o$ and have legs
+$U(t)\pm t$, with $\cosh U(t)=C\cosh t$; in $F_B$ all legs have the same length $R(t)$ and the angles at $o$
+alternate between $\pi/4+t$ and $\pi/4-t$, with $\cosh R(t)=(\cos t+c)/(\cos t-c)$ and $c=1/\sqrt2$. In both
+cases the sixteen angles at the vertices add up to exactly $2\pi$ (we checked this identity symbolically and to
+$30$ digits), so every $X_t$ is a closed hyperbolic surface of genus two and area $4\pi$, and the deformation
+changes only the shape. Expanding $\cosh d(o,V_k)$ and $\cosh d(V_k,V_{k+1})$ to order $t^2$ gives the formulas
+above. Since only first and second derivatives at $t=0$ enter, the two descriptions are interchangeable.
 
 \begin{figure}[t]
 \centering
@@ -220,18 +284,61 @@ $4\pi$.}
 \label{fig:octagon}
 \end{figure}
 
-Why are two numbers enough? The space of shape deformations of a genus-two surface (the tangent space to
-Teichm\"uller space) has real dimension six. The symmetry group of Bolza acts on it and splits it into two
-irreducible three-dimensional blocks, and the tangent vectors of $F_A$ and $F_B$ represent one block each. By
-Schur's lemma, the Hessian of any symmetric quantity is a multiple of a fixed positive invariant form on each
-block. The second derivative along $F_A$ fixes the multiple on the first block, and the one along $F_B$ on the
-second. We therefore define
+\paragraph{Why two numbers are enough.} Let $\mathcal T$ be the Teichm\"uller space of genus two and
+$T=T_{X_B}\mathcal T$ the tangent space at the Bolza surface $X_B$, of real dimension six. The full isometry
+group $\mathrm{Aut}^{\pm}(X_B)$, of order $96$, acts on $T$; holomorphic isometries act complex-linearly and
+orientation-reversing ones antilinearly on quadratic differentials. In the model $y^2=x^5-x$, let $a$ be the
+antipodal isometry, the orientation-reversing lift of order four of $x\mapsto-1/\bar x$. Its square is the
+hyperelliptic involution $J$, which acts trivially on $T$, and $a$ is central modulo $J$. Hence the action $K$ of
+$a$ on $T$ is an involution that commutes with the action of every isometry; we write $T=T_+\oplus T_-$ for its
+eigenspaces. The decomposition below, this antipodal splitting and the position of the $F_B$ direction are due
+to G.~Speagle (\texttt{bolzakit} v0.3.1, \href{https://github.com/speagleg/bolzakit/blob/3dc60a5f2af3ca70557fb71d5a4c504247d92a5c/proofs/bolza-local-max/PROOF.md}{commit \texttt{3dc60a5}, Lemmas 6--7}); we
+restate them and give a self-contained argument for both families.
+
+\begin{lemma}\label{lem:sym}
+(i) $T_+$ and $T_-$ are three-dimensional, absolutely irreducible and mutually inequivalent representations of
+$\mathrm{Aut}^{\pm}(X_B)$, and $T$ contains no invariant vector.
+(ii) Let $Q$ be a $C^2$ function on $\mathcal T$ invariant under the extended mapping class group (including
+orientation-reversing classes); every spectral quantity, in particular $\mathcal F$ and $\mathcal S$, has this property. Then $dQ=0$ at $X_B$,
+and its Hessian there is $\mathrm{Hess}\,Q=\kappa_+N_++\kappa_-N_-$, where $N_\pm$ is the restriction of the
+Weil--Petersson metric to $T_\pm$ and $\kappa_\pm\in\mathbb R$.
+(iii) The tangent vectors $v_A$ and $v_B$ of the families $F_A$ and $F_B$ are nonzero and lie in different
+summands $T_\pm$.
+\end{lemma}
+
+\begin{proof}
+(i) This is a finite computation with characters (Speagle, Lemma~6); we rechecked it with exact characters
+($\langle\chi_\pm,\chi_\pm\rangle=1$, $\langle\chi_+,\chi_-\rangle=0$, no trivial component).
+(ii) $Q$ is invariant under the stabiliser of $X_B$ in the extended mapping class group, which acts on $T$
+through $\mathrm{Aut}^{\pm}(X_B)$. The
+differential is an invariant vector of $T^*\cong T$, hence zero. The Hessian at a critical point is a
+well-defined invariant symmetric form; by Schur's lemma an invariant bilinear form pairing two inequivalent
+irreducible modules vanishes, and on an absolutely irreducible module the invariant symmetric forms are the
+multiples of one positive form, here $N_\pm$.
+(iii) Identify $T$ with the real space of holomorphic quadratic differentials (equivariantly, through the
+Weil--Petersson pairing) and use the model $y^2=x^5-x$, in which the rotation $\rho_8$ of order eight about
+the centre $o$ of the octagon is $(x,y)\mapsto(ix,e^{i\pi/4}y)$. It multiplies $\omega^2,\,x\omega^2,\,x^2\omega^2$
+($\omega=dx/y$) by $i,-1,-i$, so its $(-1)$-eigenspace $W=\mathrm{Re}(\mathbb C\,x\omega^2)$ is a complex
+line. The rotation by $\pi/4$ maps $F_A(t)$ to $F_A(-t)$ and $F_B(t)$ to a rotated copy of $F_B(-t)$, so
+$v_A,v_B\in W$; they are nonzero because $\ell'\neq0$ for some geodesics (Sec.~\ref{sec:trace}). Every
+reflection $\sigma$ of the octagon satisfies $\sigma\rho_8\sigma=\rho_8^{-1}$, so it preserves $W$, and so does
+the composite $h=K\sigma$, which is the action of the holomorphic isometry $a\sigma$. Since $h$ acts
+complex-linearly on the line $W$ and $h^2=K^2\sigma^2=1$ on $T$ ($K$ commutes with $\sigma$), $h|_W=\pm1$, i.e.\ $\sigma|_W=\varepsilon K|_W$ with $\varepsilon=\pm1$. A
+reflection in a line through $o$ and a vertex maps $F_A(t)$ to itself and $F_B(t)$ to $F_B(-t)$, so it fixes
+$v_A$ and negates $v_B$. Therefore $Kv_A=\varepsilon v_A$ and $Kv_B=-\varepsilon v_B$: the two vectors lie in
+different eigenspaces of $K$. (Speagle's Lemma~7 identifies the eigenvalue: $v_B\in T_-$, hence $v_A\in T_+$.)
+\end{proof}
+
+For a curve $X_t$ through $X_B$ with velocity $v$, $\frac{d^2}{dt^2}Q(X_t)|_{t=0}=\mathrm{Hess}\,Q(v,v)
++dQ(\ddot X_0)=\mathrm{Hess}\,Q(v,v)$, so the second-order part of the curve plays no role. By the lemma the
+second derivative along $F_A$ fixes the sign of the multiplier on one summand and the second derivative along
+$F_B$ on the other. We therefore define
 \begin{equation}\label{eq:H}
 H_F=\frac{d^2}{dt^2}\Big|_{t=0}\mathcal F(X_t),\qquad
 H_S=\frac{d^2}{dt^2}\Big|_{t=0}\mathcal S(X_t),
 \end{equation}
 for each family. If $H_F<0$ for both families, the free energy has a strict local maximum at Bolza, and
-similarly for the other three sign combinations.
+similarly for the other three sign combinations; mixed signs would mean a saddle.
 
 %% =====================================================================
 \section{The trace formula, for physicists}\label{sec:trace}
@@ -247,7 +354,7 @@ function $h$,
 \end{equation}
 where $\lambda_k=\tfrac14+r_k^2$, $\hat h$ is the Fourier transform of $h$, the last sum runs over the
 conjugacy classes of closed geodesics, $\ell(\gamma)$ is the length of $\gamma$ and $\ell_0(\gamma)$ the
-length of the primitive geodesic it repeats~\cite{Selberg,McKean,Hejhal}. In words: the spectrum is
+length of the primitive geodesic it repeats~\cite{Selberg,McKean,Hejhal,Hejhal2}. In words: the spectrum is
 determined by the lengths of the closed geodesics, and vice versa.
 
 Two facts make this identity useful here. First, the volume term depends only on the area, which does not
@@ -276,6 +383,30 @@ $\mathrm{chord}_F(g)$ is the length of the part of the axis of $g$ inside $F$ (h
 along a side). Summing chords instead of counting classes avoids having to choose one representative per
 conjugacy class: the chords of all elements in a class add up to the primitive length $\ell_0$.
 
+\paragraph{From \eqref{eq:W} to \eqref{eq:Hgeo}.} Three facts are used. (a) The sum in \eqref{eq:W} runs over all
+conjugacy classes, primitive or not, and $\gamma$, $\gamma^{-1}$ are counted separately. A class $\gamma=\gamma_0^k$
+contributes $\ell_0W(k\ell_0)/(2\sinh(k\ell_0/2))=k^{-1}\psi(\ell)$, with $\ell=k\ell_0$; the factor $k^{-1}=\ell_0/\ell$
+does not depend on $t$. (b) The elements $g$ of a class whose axis meets $F$ cut the closed geodesic into
+segments whose lengths add up to $\ell_0$, so $\sum_{g\in\{\gamma\}}\mathrm{chord}_F(g)=\ell_0(\gamma)$; an axis that
+runs along a side is shared by the two elements identified by the side pairing, hence the half chord. Thus the
+geodesic sum equals $\sum_g\mathrm{chord}_F(g)\,\psi(\ell(g))/\ell(g)$, with chords taken at $t=0$, and
+differentiating each term twice gives \eqref{eq:Hgeo}. (c) What is actually used. The Hessians exist, because
+$\mathcal F$ and $\mathcal S$ are smooth functions on $\mathcal T$, and by the trace formula they equal the second
+derivative of the geodesic sum. We split that sum into the finitely many elements treated exactly, which are
+differentiated termwise, and the rest $G$ (all with $\ell>12$). For $G$ we do not claim that the differentiated
+series \eqref{eq:Hgeo} converges to $G''(0)$; we only prove the one-sided inequality
+$G''(0)=\lim_{h\to0}[G(h)+G(-h)-2G(0)]/h^2\le\frac{c}{4\pi}\sum\mathrm{chord}\,|\psi_F'|$ (for the free energy), which
+is all the theorem needs. Since $\psi_F$ is increasing and $\ell_g(\pm h)$ is at most the length $L_g(\pm h)$ of
+the old geodesic in the deformed metric (Sec.~\ref{sec:proof}), each term of the second difference is bounded by
+the second difference of $\psi_F(L_g)$, which equals $h^2[\psi_F''L_g'^2+\psi_F'L_g'']$ at an intermediate point
+and is therefore at most $h^2\psi_F'(L_g)\,c(\xi)\,\ell_g$, with $c(\xi)\to c$ as $\xi\to0$ because the pulled-back
+metric is polynomial in $t$ (Appendix). The same triangle-by-triangle map $\Phi_\xi:X_0\to X_\xi$ and its inverse
+are Lipschitz with constants $e^{O(|\xi|)}$, so every closed geodesic satisfies
+$e^{-O(|\xi|)}\ell_g(0)\le\ell_g(\xi)\le e^{O(|\xi|)}\ell_g(0)$ (compare Wolpert~\cite{Wolpert} for the general
+quasiconformal statement). Hence the series of these bounds is dominated, uniformly for small $\xi$, by a convergent
+series ($\delta>\tfrac12$), and its limit as $h\to0$ is the bound used in Sec.~\ref{sec:proof}. The entropy weight
+is treated in the same way with the opposite signs.
+
 %% =====================================================================
 \section{Results}\label{sec:results}
 
@@ -294,19 +425,19 @@ the full spectral sum to within $2\times10^{-5}$.
 
 \begin{table}[t]
 \caption{Complete thermal Hessians at the Bolza surface ($b=1$). Central values from the geodesic sum up to
-$\ell=14.45$, and certified one-sided bounds (Theorem~\ref{thm:main}).}
+$\ell=14.45$ (floating point), and certified one-sided bounds (Theorem~\ref{thm:main}), rounded outward.}
 \label{tab:res}
 \centering
 \begin{tabular}{llrrrr}
 \toprule
 $\theta$ & family & $H_F$ & certified $H_F\le$ & $H_S$ & certified $H_S\ge$\\
 \midrule
-0.5  & $F_A$ & $-0.001171$ & $-0.000706$ & $0.007599$ & $0.006394$\\
-0.5  & $F_B$ & $-0.001083$ & $-0.000168$ & $0.007477$ & $0.005101$\\
-0.75 & $F_A$ & $-0.003282$ & $-0.002517$ & $0.008796$ & $0.007591$\\
-0.75 & $F_B$ & $-0.003202$ & $-0.001693$ & $0.008897$ & $0.006521$\\
-1.0  & $F_A$ & $-0.005491$ & $-0.004424$ & $0.008848$ & $0.007643$\\
-1.0  & $F_B$ & $-0.005438$ & $-0.003335$ & $0.008962$ & $0.006587$\\
+0.5  & $F_A$ & $-0.001171$ & $-0.000706$ & $0.007599$ & $0.006393$\\
+0.5  & $F_B$ & $-0.001083$ & $-0.000167$ & $0.007477$ & $0.005101$\\
+0.75 & $F_A$ & $-0.003282$ & $-0.002516$ & $0.008796$ & $0.007590$\\
+0.75 & $F_B$ & $-0.003202$ & $-0.001692$ & $0.008897$ & $0.006521$\\
+1.0  & $F_A$ & $-0.005491$ & $-0.004424$ & $0.008848$ & $0.007642$\\
+1.0  & $F_B$ & $-0.005438$ & $-0.003335$ & $0.008962$ & $0.006586$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -340,13 +471,14 @@ contribute $H_S\approx-0.016$ ($F_A$) and $-0.024$ ($F_B$), more than the total 
 (3.84,0.03312) (5.35,0.00533) (8.25,-0.06462) (14.73,-0.06782) (15.05,0.05939) (18.66,-0.05482) (20.52,-0.02885) (23.08,-0.00259) (28.08,-0.00661) (30.83,-0.01122) (32.67,0.00077) (36.24,-0.00930) (38.96,0.03319) (40.12,0.04753)};
 \addlegendentry{$F_B$, modes up to $\lambda_{\rm cut}$}
 \addplot[black, dashed, thick, domain=0:42] {0.0088};
-\addlegendentry{complete value (both families, $\approx0.0088$)}
+\addlegendentry{approximate complete value (both families, $\approx0.0088$)}
 \addplot[black, thin, domain=0:42] {0};
 \end{axis}
 \end{tikzpicture}
 \caption{Partial sums of the entropy Hessian $H_S$ over the eigenvalues up to $\lambda_{\rm cut}$, at
 $\theta=0.75$, from a finite-element computation (quadratic elements, $n=48$; not certified). Each point adds
-a complete cluster of degenerate eigenvalues. The partial sums oscillate with an amplitude much larger than the
+a complete cluster of degenerate eigenvalues; the points at $\lambda_{\rm cut}=5.35$ and $8.25$ contain the first
+7 and 9 eigenvalues (multiplicities $1,3,4,2$ up to $\lambda_4\approx8.25$, counting $\lambda_0=0$ apart). The partial sums oscillate with an amplitude much larger than the
 complete value (dashed line, from Table~\ref{tab:res}), and their sign at small $\lambda_{\rm cut}$ is the
 wrong one.}
 \label{fig:partial}
@@ -360,7 +492,8 @@ derivatives $\ell',\ell''$ are properties of the surface and are reused. Figure~
 result at $\theta=0.75$ for $0.5\le b\le5$, and Table~\ref{tab:mass} lists the certified bounds.
 
 Three features stand out. First, the signs never change: $H_F<0$ and $H_S>0$ in both blocks for every mass
-and temperature that we examined, including a floating-point scan down to $b=0.1$. Second, both Hessians
+and temperature that we examined, including a floating-point scan down to $b=0.1$; below the certified grid this
+scan is evidence, not proof, since it truncates the geodesic sum at $\ell=14.45$. Second, the magnitudes of both Hessians
 decrease roughly exponentially with $b$. A heavy field is sensitive only to short distances, and the dominant
 contribution then comes from the shortest closed geodesics, as discussed in Sec.~\ref{sec:discussion}.
 Third, the certificate closes completely for every $b\ge1$ in our grid, partially for $b=0.85$ and $0.9$
@@ -372,7 +505,7 @@ not a sign that the result changes; the same limitation means that for $b\lesssi
 values are affected by the truncation at $\ell=14.45$, which is why Fig.~\ref{fig:mass} starts at $b=0.5$.
 
 \begin{table}[t]
-\caption{Certified bounds on the thermal Hessians at $\theta=0.75$ for several effective masses $b$. An entry
+\caption{Certified bounds on the thermal Hessians at $\theta=0.75$ for several effective masses $b$, rounded outward. An entry
 ``--'' means that the certificate does not close: the bound on the long geodesics is larger than the exact part,
 although the floating-point value has the same sign (Fig.~\ref{fig:mass}). For $b\ge1$ all signs are also
 certified at $\theta=0.5$ and $\theta=1$; for $b=0.85$ and $0.9$ the certified entries differ slightly between
@@ -386,15 +519,15 @@ $b$ & $H_F\le$ & $H_S\ge$ & $H_F\le$ & $H_S\ge$\\
 \midrule
 0.5 & -- & -- & -- & -- \\
 0.75 & -- & -- & -- & -- \\
-0.85 & -- & $2.53\times10^{-3}$ & -- & -- \\
-0.9 & $-1.01\times10^{-3}$ & $5.66\times10^{-3}$ & -- & $1.53\times10^{-3}$ \\
-1 & $-2.52\times10^{-3}$ & $7.59\times10^{-3}$ & $-1.69\times10^{-3}$ & $6.52\times10^{-3}$ \\
-1.25 & $-2.24\times10^{-3}$ & $6.20\times10^{-3}$ & $-2.22\times10^{-3}$ & $6.39\times10^{-3}$ \\
-1.5 & $-1.49\times10^{-3}$ & $4.21\times10^{-3}$ & $-1.54\times10^{-3}$ & $4.49\times10^{-3}$ \\
-2 & $-5.63\times10^{-4}$ & $1.70\times10^{-3}$ & $-6.14\times10^{-4}$ & $1.90\times10^{-3}$ \\
-3 & $-5.73\times10^{-5}$ & $2.00\times10^{-4}$ & $-6.75\times10^{-5}$ & $2.39\times10^{-4}$ \\
-4 & $-4.47\times10^{-6}$ & $1.80\times10^{-5}$ & $-5.52\times10^{-6}$ & $2.25\times10^{-5}$ \\
-5 & $-2.97\times10^{-7}$ & $1.38\times10^{-6}$ & $-3.78\times10^{-7}$ & $1.77\times10^{-6}$ \\
+0.85 & -- & $2.52\times10^{-3}$ & -- & -- \\ 
+0.9 & $-1.00\times10^{-3}$ & $5.65\times10^{-3}$ & -- & $1.53\times10^{-3}$ \\ 
+1 & $-2.51\times10^{-3}$ & $7.59\times10^{-3}$ & $-1.69\times10^{-3}$ & $6.52\times10^{-3}$ \\ 
+1.25 & $-2.24\times10^{-3}$ & $6.19\times10^{-3}$ & $-2.22\times10^{-3}$ & $6.39\times10^{-3}$ \\ 
+1.5 & $-1.48\times10^{-3}$ & $4.21\times10^{-3}$ & $-1.53\times10^{-3}$ & $4.48\times10^{-3}$ \\ 
+2 & $-5.62\times10^{-4}$ & $1.70\times10^{-3}$ & $-6.13\times10^{-4}$ & $1.90\times10^{-3}$ \\ 
+3 & $-5.73\times10^{-5}$ & $2.00\times10^{-4}$ & $-6.75\times10^{-5}$ & $2.39\times10^{-4}$ \\ 
+4 & $-4.46\times10^{-6}$ & $1.80\times10^{-5}$ & $-5.51\times10^{-6}$ & $2.25\times10^{-5}$ \\ 
+5 & $-2.97\times10^{-7}$ & $1.38\times10^{-6}$ & $-3.77\times10^{-7}$ & $1.76\times10^{-6}$ \\ 
 \bottomrule
 \end{tabular}
 \end{table}
@@ -416,9 +549,9 @@ $b$ & $H_F\le$ & $H_S\ge$ & $H_F\le$ & $H_S\ge$\\
 \addlegendentry{$H_S$, $F_A$}
 \addplot[red, thick, dashed] coordinates {(0.5,1.365305e-02) (0.6,1.290889e-02) (0.7,1.198573e-02) (0.8,1.097475e-02) (0.9,9.932668e-03) (1.0,8.896579e-03) (1.2,6.939112e-03) (1.4,5.232420e-03) (1.6,3.829312e-03) (1.8,2.729555e-03) (2.0,1.901016e-03) (2.5,7.073774e-04) (3.0,2.394508e-04) (3.5,7.547301e-05) (4.0,2.250516e-05) (4.5,6.419408e-06) (5.0,1.765536e-06)};
 \addlegendentry{$H_S$, $F_B$}
-\addplot[only marks, mark=triangle*, mark size=2.2pt, blue] coordinates {(1.0,1.692678e-03) (1.25,2.221856e-03) (1.5,1.537160e-03) (2.0,6.138225e-04) (3.0,6.754735e-05) (4.0,5.515177e-06) (5.0,3.775003e-07)};
+\addplot[only marks, mark=triangle*, mark size=2.2pt, blue] coordinates {(1.0,1.69267e-03) (1.25,2.22185e-03) (1.5,1.53716e-03) (2.0,6.13822e-04) (3.0,6.75473e-05) (4.0,5.51517e-06) (5.0,3.77500e-07)};
 \addlegendentry{certified bound on $-H_F$, $F_B$}
-\addplot[only marks, mark=triangle*, mark size=2.2pt, red, mark options={rotate=180}] coordinates {(1.0,6.521175e-03) (1.25,6.390112e-03) (1.5,4.488283e-03) (2.0,1.901010e-03) (3.0,2.394508e-04) (4.0,2.250516e-05) (5.0,1.765536e-06)};
+\addplot[only marks, mark=triangle*, mark size=2.2pt, red, mark options={rotate=180}] coordinates {(1.0,6.52117e-03) (1.25,6.39011e-03) (1.5,4.48828e-03) (2.0,1.90101e-03) (3.0,2.39450e-04) (4.0,2.25051e-05) (5.0,1.76553e-06)};
 \addlegendentry{certified bound on $H_S$, $F_B$}
 \end{axis}
 \end{tikzpicture}
@@ -431,56 +564,80 @@ $\ell=14.45$ in floating point. Triangles: certified bounds for the block $F_B$,
 
 
 %% =====================================================================
-\section{Why the signs can be trusted}\label{sec:proof}
+\section{One-sided bounds for the shape Hessians}\label{sec:proof}
 
 Numerical agreement between two methods is reassuring but is not a proof. We therefore turned the geodesic
 computation into a certificate.
 
 \begin{theorem}\label{thm:main}
-For $b=1$ and $\theta\in\{0.5,0.75,1\}$, $H_F<0$ and $H_S>0$ for both families $F_A$ and $F_B$, with the bounds
-of Table~\ref{tab:res}. Consequently, at the Bolza surface the thermal free energy has a strict local maximum
-and the thermal entropy a strict local minimum on the moduli space of genus-two surfaces.
+Let $X_t$ be the families $F_A$ and $F_B$ of closed hyperbolic surfaces of genus two (curvature $-1$, area $4\pi$)
+through the Bolza surface, and let $\mathcal F$, $\mathcal S$ be the thermal free energy and entropy \eqref{eq:FS}
+of the operator $-\Delta+b^2$ at fixed $b$ and $\theta$. For every $b\in\{1,1.25,1.5,2,3,4,5\}$ and
+$\theta\in\{0.5,0.75,1\}$, $H_F<0$ and $H_S>0$ for both families, with the bounds of Table~\ref{tab:res} ($b=1$),
+Table~\ref{tab:mass} ($\theta=0.75$) and the supplementary data (other pairs). Consequently, at the Bolza surface the
+thermal free energy has a strict local maximum and the thermal entropy a strict local minimum on the moduli space
+of genus-two surfaces.
 \end{theorem}
 
-\begin{theorem}\label{thm:sweep}
-The same conclusion holds for every $b\in\{1.25,1.5,2,3,4,5\}$ and $\theta\in\{0.5,0.75,1\}$, with the bounds of
-Table~\ref{tab:mass} at $\theta=0.75$ and those listed in the supplementary data at the other temperatures.
-\end{theorem}
-
-The proofs of the two theorems are identical; only the weights change with $b$. The geodesics, chords and
+The proof is the same for all $21$ pairs; only the weights change with $b$ and $\theta$. The geodesics, chords and
 derivatives of lengths do not depend on $b$, and neither does the bound on $\ell''$ below.
 
-The proof splits the geodesic sum \eqref{eq:Hgeo} into four pieces. We give the idea of each piece here and the
+The proof splits the geodesic sum \eqref{eq:Hgeo} into five pieces. We give the idea of each piece here and the
 details in the Appendix.
 \begin{enumerate}
-\item \emph{Short geodesics, $\ell\le12.02$, computed exactly.} There are $105\,032$ such elements. For each
-one we compute the trace, the length, its two derivatives, the chord and the weights in interval arithmetic
-(Arb, 200 bits)~\cite{Arb}. The result is the exact partial sum, with an error radius of about $10^{-11}$. The
-cut at $12.02$ falls in a gap of the length spectrum ($11.997$ to $12.044$), so no element can be misassigned.
+\item \emph{Enumeration of the group, in interval arithmetic.} A breadth-first search over the tiling by
+octagons lists every element $g$ with $d(o,g\cdot o)\le17.98$; this radius contains every element whose axis
+meets $F$ and whose translation length is at most $14.45$. All matrices are Arb balls (128 bits; generators at
+200 bits)~\cite{Arb}. An element is kept whenever the lower end of its ball for $\cosh d(o,g\cdot o)$ is below
+the cut, so nothing can be lost by rounding. Duplicates are removed rigorously: distinct tile centres are at
+least $2\sinh(d_{\min}/2)=4.39$ apart in the spatial coordinates of the hyperboloid, while the enclosures have
+radius below $3\times10^{-17}$. The search finds $16\,093\,809$ tiles, in agreement with the hyperbolic area
+estimate $1.609\times10^7$.
+\item \emph{Short geodesics, $\ell\le12.02$, as interval enclosures.} There are $105\,032$ such elements whose
+axis meets $F$. For each one we compute the trace, the length, its two derivatives along $F_A$ and $F_B$, the
+chord and the weights in Arb (200 bits). Whether an axis runs along a side $k$ of $F$ is decided exactly: this
+happens if and only if $\sigma_kg\sigma_k=g$, where $\sigma_k$ is the reflection in that side; $\sigma_k$
+normalises the Bolza group, and $\sigma_kg\sigma_kg^{-1}$ is either the identity (trace $3$) or hyperbolic
+(trace above $22$). The result is an enclosure of the partial sum with radius below $10^{-27}$. The cut at $12.02$
+falls in a gap of the length spectrum ($11.997$ to $12.044$), and no length enclosure contains it.
 \item \emph{Every geodesic bends only so much.} For every closed geodesic, $\ell''(0)\le c\,\ell(0)$, with
-$c=8.085$ for $F_A$ and $c=15.93$ for $F_B$. The idea: following the old geodesic on the deformed surface gives
-a closed curve at least as long as the new geodesic, with the same length and slope at $t=0$. The second
-derivative of the length of the old curve is an integral of the second-order change of the metric along it,
-which we bound pointwise.
+$c=8.0843$ for $F_A$ and $c=15.929$ for $F_B$ (rounded up). The idea: following the old geodesic on the deformed
+surface gives a closed curve at least as long as the new geodesic, with the same length and slope at $t=0$.
+The second derivative of the length of the old curve is an integral of the second-order change of the metric
+along it, which we bound pointwise.
 \item \emph{The weights have definite signs.} For $\ell\ge12$ the free-energy weight satisfies $\psi_F'>0$ and
-$\psi_F''<0$, and the entropy weight $\psi_S'<0$ and $\psi_S''>0$. In \eqref{eq:Hgeo} the term with $\ell'^2$
-then always pushes in the direction of the claimed sign and can be dropped. The remaining term is bounded using
-item 2. No bound on $\ell'$ is needed.
-\item \emph{Long geodesics are few enough.} Above $\ell=14.4$ we bound the sum of chords of geodesics up to
-length $x$ by a volume argument: thin tubes around the axes fit inside a ball, and disjoint balls of radius
-half the systole can be packed only so densely. Summation by parts then bounds the tail. Between $12.02$ and
-$14.4$ we use the enumerated elements directly.
+$\psi_F''<0$, and the entropy weight $\psi_S'<0$ and $\psi_S''>0$. We check this in Arb on a grid of
+intervals covering $[12,120]$, with a rigorous Cauchy bound for the remainder of the sum over windings $n$, and
+analytically for $\ell\ge120$ (Appendix). In \eqref{eq:Hgeo} the term with $\ell'^2$ then always pushes in the
+direction of the claimed sign and can be dropped. The remaining term is bounded using item 3. No bound on
+$\ell'$ is needed.
+\item \emph{Long geodesics are few enough.} Between $12.02$ and $14.4$ we use the enumerated elements directly
+(enclosures of $\ell$ and of the chord). Above $\ell=14.4$ we bound the sum of chords of axes up to length $x$ by
+a volume argument: thin tubes around the axes fit inside a ball, and disjoint balls of radius half the systole
+can be packed only so densely. Summation by parts on the grid up to $\ell=120$, with the bound evaluated at the
+right end of each interval, and an analytic integral beyond $120$ bound the tail.
 \end{enumerate}
-Adding the four pieces gives the bounds of Tables~\ref{tab:res} and~\ref{tab:mass}. For $b=1$ the total correction from pieces 2--4 is at most
-$7.6\times10^{-4}$ ($F_A$) and $1.5\times10^{-3}$ ($F_B$) for $H_F$, and $1.2\times10^{-3}$ and
-$2.4\times10^{-3}$ for $H_S$ at $\theta=0.75$, well below the exact parts. For $b\ge1.5$ it is smaller than
+All five pieces are combined in Arb, and the final bounds are rounded outward. For $b=1$ the total correction from
+pieces 3--5 is at most $7.7\times10^{-4}$ ($F_A$) and $1.6\times10^{-3}$ ($F_B$) for $H_F$, and $1.3\times10^{-3}$ and
+$2.4\times10^{-3}$ for $H_S$ at $\theta=0.75$, well below the enclosed parts. For $b\ge1.5$ it is smaller than
 $4\times10^{-6}$, and for $b=3$ smaller than $2\times10^{-14}$.
 
-\paragraph{What is not interval arithmetic.} The enumeration of group elements, the intermediate range
-$12.02<\ell\le14.4$, and the remainder above $\ell=120$ (smaller than $10^{-31}$) use validated floating point
-or analytic estimates rather than interval arithmetic. None of these steps is close to changing a sign: the
-smallest relative margin, for $F_B$ at $\theta=0.5$, separates the certified bound $-0.000168$ from the central
-value $-0.00108$.
+\paragraph{What is not interval arithmetic.} One ingredient is not computed in Arb: the constants $c$ of
+item 3. They are obtained from exact polynomial expressions for the pulled-back metric, evaluated in double
+precision on a grid of cells with an explicit bound for the rounding errors and for the Taylor remainder on each
+cell (Appendix), and then rounded up. The smallest relative margin, for $F_B$ at $\theta=0.5$ and $b=1$, separates
+the certified bound $-0.000167$ from the central value $-0.00108$; that sign would change only if $c_B$ were
+underestimated by more than $18\%$, far above the rounding errors involved (below $10^{-10}$ in relative terms).
+
+\paragraph{Software and reproducibility.} The computations use Python~3.13 with NumPy~2.3, SciPy~1.16 and
+python-flint~0.9 (Arb). The enumeration takes about ten minutes and $8$\,GB of memory, the enclosures of
+pieces 2 and 5 about five minutes on four cores, and the final assembly a few minutes per value of $b$. The code
+was written with the assistance of an AI system under the author's direction (see the Statements and
+Declarations). All scripts and outputs are public (see Data availability). Three programs play distinct roles:
+\texttt{run\_all.sh} reruns the whole certificate from scratch (enumeration, enclosures, sign checks and final
+assembly); \texttt{verificar.py} reads the stored final bounds and fails unless all $84$ inequalities are decided;
+\texttt{tabelas.py} regenerates the tables from those bounds and checks that every printed entry is implied by the
+corresponding interval. The verifier alone does not redo the enumeration.
 
 %% =====================================================================
 \section{Discussion}\label{sec:discussion}
@@ -494,7 +651,7 @@ decreased with temperature. Table~\ref{tab:res} shows that $|H_F|$ grows with $\
 which is what makes the two statements consistent.
 
 \paragraph{Where the sign comes from.} The geodesic side of the computation offers a simple, though not
-rigorous, explanation of the sign. Already at $b=1$ the twelve shortest closed geodesics, all of length equal
+rigorous, explanation of the sign. Already at $b=1$ and $\theta=0.75$ the twelve shortest closed geodesics, all of length equal
 to the systole $\ell_{\rm sys}\approx3.057$, account for about $93\%$ ($F_A$) and $65\%$ ($F_B$) of $H_F$, and
 for $b=3$ they account for more than $99\%$. Along either deformation these geodesics split: to first order
 some become longer and some shorter, with lengths that average out by symmetry. Because the geodesic weight
@@ -508,14 +665,17 @@ two~\cite{Schmutz}. For the entropy the same mechanism acts with $\psi_S$ decrea
 signs. This picture also explains why the partial spectral sums fail: the information carried by a dozen
 geodesics of length $3$ is spread over all eigenvalues, with large cancellations between them.
 
-\paragraph{Scope.} The geometry is a fixed background: nothing here says that a thermal gas would drive the
+\paragraph{Scope and limitations.} The geometry is a fixed background: nothing here says that a thermal gas would drive the
 surface towards or away from Bolza, which would require a dynamical treatment of the geometry. The vacuum part
 of the free energy is not included. The statement is local, about the second variation at Bolza; it does not
 say that Bolza is a global extremum on moduli space. Finally, the certificate covers a finite grid of masses and
-temperatures. The sign conditions and the tail bound depend continuously on $b$ and $\theta$, so the method can
-be extended to intervals of parameters by evaluating the weights on parameter balls; we have not done this here.
-The only structural restriction is $b>0$, which is needed for the infrared convergence of both the spectral and
-the geodesic sums.
+temperatures. Whether the signs persist for all $b>0$ and $\theta>0$ is open. The sign conditions and the tail
+bound depend continuously on $b$ and $\theta$, so the method can be extended to intervals of parameters by
+evaluating the weights on parameter balls; we have not done this here.
+We assume a positive effective mass. This gives a positive exponential decay margin $\delta-\tfrac12$ in the
+geodesic tail estimate. In the massless case the constant surface mode still has finite thermal free energy and
+entropy per unit length of the noncompact direction, but the present tail estimate loses its exponential margin;
+the massless case and the cold limit $\theta\to0$ require separate analyses.
 
 \paragraph{Method.} The main lesson is the reversal between partial and complete sums. Eigenvalues up to
 $\lambda\approx40$ change the answer, so any estimate truncated in modes is unreliable unless it is controlled
@@ -545,54 +705,100 @@ the systole, a closed geodesic spends at most a fraction $2s/\mathrm{sys}$ of it
 Layering the bound in $s$ gives $c=15.93$. Empirically $\max\ell''/\ell$ is $1.09$ ($F_A$) and $2.45$ ($F_B$)
 among the enumerated geodesics, consistent with these bounds.
 
-\paragraph{Signs of the weights.} The signs of $\psi_X'$ and $\psi_X''$ were verified in interval arithmetic on
-$[12,120]$, segment by segment, separately for each pair $(b,\theta)$, and follow from the asymptotic form of $W_X$ beyond $120$.
+\paragraph{Sum over windings.} The weights are $\psi_F=-\frac{\ell}{2\sinh(\ell/2)}\frac{1}{2\pi}\sum_{n\ge1}f_n$ and
+$\psi_S=\frac{\ell}{2\sinh(\ell/2)}\frac{1}{2\pi}\sum_{n\ge1}k_n$, with $f_n=(1+\delta d)e^{-\delta d}/d^3$,
+$k_n=n^2e^{-\delta d}(\delta^2d^2+3\delta d+3)/(\theta^3d^5)$ and $d=\sqrt{\ell^2+(n/\theta)^2}$. We sum the first
+$N$ windings with Taylor jets in Arb and bound the rest by Cauchy's estimate: for $a=n/\theta\ge2(|c|+1)$ and
+$|z-c|\le1$ one has $0.866\,a\le\mathrm{Re}\,d$ and $|d|\le1.119\,a$, so each term is bounded on the disc by an
+explicit function of $a$ whose sum over $n>N$ is a geometric-type series; the $k$-th Taylor coefficient of the
+remainder is then at most its maximum on the disc.
 
-\paragraph{Tail bound.} Let $T(x)=\sum_{\ell\le x}\mathrm{chord}$. Then $T(x)\le A_wP(\rho_w(x))/(2\sinh w)$,
+\paragraph{Signs of the weights.} On $[12,120]$ the signs of $\psi_X'$ and $\psi_X''$ were verified in Arb on
+each interval of the grid of step $0.02$ up to $40$ and $0.25$ up to $120$, separately for each pair $(b,\theta)$.
+For $\ell\ge120$ let $u_n(\ell)>0$ be the $n$-th term of $|\psi_X|$, prefactor included. Then
+$(\log u_n)'\le-(\tfrac12-\tfrac1{120})$ and
+$|(\log u_n)''|\le\ell^{-2}+\tfrac14\mathrm{csch}^2(\ell/2)+C\ell^{-2}+(\delta+E/\ell)/\ell$, with $(C,E)=(6,3)$ for
+$F$ and $(12,5)$ for $S$. Since $u_n''=u_n[(\log u_n)'^2+(\log u_n)'']$ and the bounds give
+$(\log u_n)'^2>|(\log u_n)''|$ at $\ell=120$, where they are tightest, every $u_n$ is decreasing and convex, and so
+is $|\psi_X|$; with the signs of the prefactors this is the claim.
+
+\paragraph{Tail bound.} Let $T(x)=\sum_{\ell\le x}\mathrm{chord}$. Then $T(x)\le\bar T(x)=A_wP(\rho_w(x))/(2\sinh w)$,
 where $A_w=\mathrm{Area}(F)\cosh w+\mathrm{Per}(F)\sinh w+2\pi(\cosh w-1)$ is the area of the $w$-neighbourhood of
-$F$ (hyperbolic Steiner formula, $w=0.5$), $P(r)=(\cosh(r+r_0)-1)/(\cosh r_0-1)$ is a packing bound with
-$r_0=\mathrm{sys}/2$, and $\cosh\rho_w=1+(\cosh x-1)\cosh^2w$. Abel summation on a grid of step $0.02$ up to
-$\ell=40$ and $0.25$ up to $120$ bounds the tail; beyond $120$ the remainder is below $3\times10^{-32}$ for $b=1$ and smaller for heavier fields.
+$F$ (hyperbolic Steiner formula), $P(r)=(\cosh(r+r_0)-1)/(\cosh r_0-1)$ is a packing bound with
+$r_0=\mathrm{sys}/2$, and $\cosh\rho_w=1+(\cosh x-1)\cosh^2w$; the best $w\in\{0.3,\dots,0.8\}$ is used. With
+$\omega=|\psi_X'|$, which is decreasing for $\ell\ge12$, summation by parts gives
+$\sum_{\ell>14.4}\mathrm{chord}\,\omega(\ell)\le-\omega(14.4)\,T(14.4)+\sum_i\bar T(x_i)\,[\omega(x_{i-1})-\omega(x_i)]
++\int_{120}^\infty\bar T\,|\psi_X''|$, where $T(14.4)$ is replaced by a lower bound from the enumeration and
+$\bar T$ is evaluated at the right end $x_i$ of each grid interval. For the last integral we use
+$|\psi_X''|\le(A_1^2+B_1)|\psi_X|$ with the constants of the previous paragraph, $\bar T(x)\le Ke^x$ and
+$\sum_n u_n\le G(\ell)P_X(\ell)\,e^{-\delta\ell}$ with
+$G(\ell)=\tfrac{\theta}{2}\sqrt{\pi(1+\sqrt2)\ell/\delta}+(1-e^{-\delta/\theta})^{-1}$; the result is below $4\times10^{-32}$
+($F$) and $6\times10^{-30}$ ($S$) for $b=1$, and smaller for heavier fields.
 
-\paragraph{Enumeration.} Completeness of the enumeration follows from the Voronoi property of the Dirichlet
-domain and from $\cosh d\le1+(\cosh\ell-1)\cosh^2R$. The selection of candidates uses double precision with
-tolerance $10^{-12}$ and a double grid for duplicates (none found); all subsequent computations with the
-selected elements are in interval arithmetic.
+\paragraph{Enumeration.} Completeness follows from the Voronoi property of the Dirichlet domain: the geodesic
+segment from $o$ to $g\cdot o$ crosses only tiles whose centres lie within distance $d(o,g\cdot o)$ of $o$, and
+consecutive tiles share a side, so a breadth-first search through side-pairings reaches every element with
+$d(o,g\cdot o)\le D$. If the axis of $g$ meets $F$ and $\ell(g)\le L$, then
+$\cosh d(o,g\cdot o)\le1+(\cosh L-1)\cosh^2R_{\rm circ}$, where $R_{\rm circ}$ is the circumradius of $F$; for
+$L=14.45$ this gives $D=17.9755<17.98$. The search is carried out in Arb as described in
+Sec.~\ref{sec:proof}; an a posteriori check confirms that no two retained centres in neighbouring cells are
+closer than $1$, so the list has no duplicates.
 
 %% =====================================================================
-\section*{Acknowledgements}
-The author thanks Andrey Bytsenko, Ant\^onio Edson Gon\c{c}alves and B.~M.~Pimentel for useful discussions and
-comments.
+\section*{Statements and Declarations}
 
 \paragraph{Funding.} This study was financed in part by the Coordena\c{c}\~ao de Aperfei\c{c}oamento de Pessoal de
 N\'ivel Superior -- Brasil (CAPES) -- Finance Code 001. The funding source had no role in the design of the
 study, the analysis, or the decision to publish.
 
-\paragraph{Use of AI tools.} Code for the enumeration, the interval-arithmetic certificate and a first draft of
-this manuscript were produced with the assistance of an AI system (Claude, Anthropic), under the author's
-direction. The author checked the derivations, re-ran the computations, verified every reference against its
-source and takes full responsibility for the content.
+\paragraph{Competing interests.} The author has no relevant financial or non-financial interests to disclose.
 
-\paragraph{Competing interests.} The author declares no competing interests.
+\paragraph{Data availability.} All scripts, the certificate outputs, and the data behind every table and figure
+are available at \url{https://github.com/rosevaldoufpr/bolza-thermal-hessian} (release v1.1, which contains the
+programs of Sec.~\ref{sec:proof}) and archived at Zenodo,
+\url{https://doi.org/10.5281/zenodo.24895295} (concept DOI, resolving to the latest version). The large intermediate
+files of the enumeration are regenerated by \texttt{run\_all.sh}. The finite-element data of Fig.~\ref{fig:partial}
+are provided as data only and are not part of the certificate.
 
-\paragraph{Data and code availability.} All scripts, the enumeration and certificate outputs, and the data
-behind every table and figure are available at \url{https://github.com/rosevaldoufpr/bolza-thermal-hessian} and
-archived at Zenodo, doi:\href{https://doi.org/ZENODO_DOI}{ZENODO\_DOI}.
+\paragraph{Use of AI tools.} An AI system (Claude, Anthropic) was used under the author's direction to write and
+run the code for the enumeration and the interval-arithmetic certificate, to draft the text, and to check the
+references against publisher and arXiv records. A second AI system (ChatGPT, OpenAI) was used for an
+independent pre-submission review of the manuscript and the code, whose points were addressed in this version.
+The author defined the problem and the model, reviewed the results and the text, and takes full
+responsibility for the content. All code and outputs are public, so that every computation can be rerun
+independently.
+
+\paragraph{Author contributions.} The author is the sole contributor to this work.
+
+\paragraph{Ethics approval.} Not applicable.
 
 \begin{thebibliography}{99}
-\bibitem{BCVZ} A.A. Bytsenko, G. Cognola, L. Vanzo, S. Zerbini, Quantum fields and extended objects in space-times with constant curvature spatial section, Phys. Rep. 266, 1 (1996), doi:10.1016/0370-1573(95)00053-4, arXiv:hep-th/9505061
-\bibitem{deO2010} R. de Oliveira, Renormalized free energy on space-time with compact hyperbolic spatial part, arXiv:1005.3437 (2010)
-\bibitem{Bolza} O. Bolza, Ueber Bin\"arformen sechster Ordnung mit linearen Substitutionen in sich, Math. Ann. 30, 546 (1887)
-\bibitem{AS} R. Aurich, F. Steiner, On the periodic orbits of a strongly chaotic system, Physica D 32, 451 (1988), doi:10.1016/0167-2789(88)90068-1
-\bibitem{ABS} R. Aurich, E.B. Bogomolny, F. Steiner, Periodic orbits on the regular hyperbolic octagon, Physica D 48, 91 (1991), doi:10.1016/0167-2789(91)90053-C
-\bibitem{Schmutz} P. Schmutz, Riemann surfaces with shortest geodesic of maximal length, Geom. Funct. Anal. 3, 564 (1993)
-\bibitem{SU} A. Strohmaier, V. Uski, An algorithm for the computation of eigenvalues, spectral zeta functions and zeta-determinants on hyperbolic surfaces, Commun. Math. Phys. 317, 827 (2013), doi:10.1007/s00220-012-1557-1
-\bibitem{Strohmaier2016} A. Strohmaier, Computation of eigenvalues, spectral zeta functions and zeta-determinants on hyperbolic surfaces, lecture notes, arXiv:1604.02722 (2016)
-\bibitem{KMP} P. Kravchuk, D. Maz\'a\v{c}, S. Pal, Automorphic spectra and the conformal bootstrap, Commun. Am. Math. Soc. 4, doi:10.1090/cams/26, arXiv:2111.12716
-\bibitem{Kalvin2026} V. Kalvin, Spectral determinants of the Bolza surface and the Klein quartic, arXiv:2608.01611 (2026)
-\bibitem{Selberg} A. Selberg, Harmonic analysis and discontinuous groups in weakly symmetric Riemannian spaces with applications to Dirichlet series, J. Indian Math. Soc. 20, 47 (1956)
-\bibitem{McKean} H.P. McKean, Selberg's trace formula as applied to a compact Riemann surface, Commun. Pure Appl. Math. 25, 225 (1972), doi:10.1002/cpa.3160250302
-\bibitem{Hejhal} D.A. Hejhal, \emph{The Selberg Trace Formula for PSL(2,R)}, Vol.~1, Lecture Notes in Math. 548 (Springer, 1976); Vol.~2, Lecture Notes in Math. 1001 (Springer, 1983)
-\bibitem{Arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. 66, 1281 (2017)
+\bibitem{ABS} R. Aurich, E.B. Bogomolny, F. Steiner, Periodic orbits on the regular hyperbolic octagon, Physica D 48, 91--101 (1991). \url{https://doi.org/10.1016/0167-2789(91)90053-C}
+\bibitem{AS} R. Aurich, F. Steiner, On the periodic orbits of a strongly chaotic system, Physica D 32, 451--460 (1988). \url{https://doi.org/10.1016/0167-2789(88)90068-1}
+\bibitem{Bolza} O. Bolza, Ueber Bin\"arformen sechster Ordnung mit linearen Substitutionen in sich, Math. Ann. 30, 546--552 (1887). \url{https://doi.org/10.1007/BF01444095}
+\bibitem{Buser} P. Buser, \emph{Geometry and Spectra of Compact Riemann Surfaces}, Progress in Mathematics 106 (Birkh\"auser, Boston, 1992); Modern Birkh\"auser Classics reprint (2010). \url{https://doi.org/10.1007/978-0-8176-4992-0}
+\bibitem{BCVZ} A.A. Bytsenko, G. Cognola, L. Vanzo, S. Zerbini, Quantum fields and extended objects in space-times with constant curvature spatial section, Phys. Rep. 266, 1--126 (1996). \url{https://doi.org/10.1016/0370-1573(95)00053-4}
+\bibitem{DowkerKennedy} J.S. Dowker, G. Kennedy, Finite temperature and boundary effects in static space-times, J. Phys. A 11, 895--920 (1978). \url{https://doi.org/10.1088/0305-4470/11/5/020}
+\bibitem{EORBZ} E. Elizalde, S.D. Odintsov, A. Romeo, A.A. Bytsenko, S. Zerbini, \emph{Zeta Regularization Techniques with Applications} (World Scientific, Singapore, 1994). \url{https://doi.org/10.1142/2065}
+\bibitem{FRZ} K. Fedosova, J. Rowlett, G. Zhang, Second variation of Selberg zeta functions and curvature asymptotics, Ann. Global Anal. Geom. 57, 23--60 (2020). \url{https://doi.org/10.1007/s10455-019-09687-4}
+\bibitem{FBP1} M. Fortier Bourque, B. Petri, The Klein quartic maximizes the multiplicity of the first positive eigenvalue of the Laplacian, J. Differential Geom. 128, 521--556 (2024). \url{https://doi.org/10.4310/jdg/1727712888}
+\bibitem{FBP2} M. Fortier Bourque, B. Petri, Linear programming bounds for hyperbolic surfaces, Ann. Sci. \'Ec. Norm. Sup\'er., to appear (accepted). Preprint version: \url{https://arxiv.org/abs/2302.02540}
+\bibitem{Hejhal} D.A. Hejhal, \emph{The Selberg Trace Formula for PSL(2,R)}, Vol.~1, Lecture Notes in Mathematics 548 (Springer, Berlin, 1976). \url{https://doi.org/10.1007/BFb0079608}
+\bibitem{Hejhal2} D.A. Hejhal, \emph{The Selberg Trace Formula for PSL(2,R)}, Vol.~2, Lecture Notes in Mathematics 1001 (Springer, Berlin, 1983). \url{https://doi.org/10.1007/BFb0061302}
+\bibitem{Huber} H. Huber, \"Uber die Eigenwerte des Laplace-Operators auf kompakten Riemannschen Fl\"achen, Comment. Math. Helv. 51, 215--231 (1976). \url{https://doi.org/10.1007/BF02568153}
+\bibitem{Jenni} F. Jenni, \"Uber den ersten Eigenwert des Laplace-Operators auf ausgew\"ahlten Beispielen kompakter Riemannscher Fl\"achen, Comment. Math. Helv. 59, 193--203 (1984). \url{https://doi.org/10.1007/BF02566345}
+\bibitem{Arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. 66, 1281--1292 (2017). \url{https://doi.org/10.1109/TC.2017.2690633}
+\bibitem{Kirsten} K. Kirsten, \emph{Spectral Functions in Mathematics and Physics} (Chapman \& Hall/CRC, Boca Raton, 2001). \url{https://doi.org/10.1201/9781420035469}
+\bibitem{KMP} P. Kravchuk, D. Maz\'a\v{c}, S. Pal, Automorphic spectra and the conformal bootstrap, Commun. Am. Math. Soc. 4, 1--63 (2024). \url{https://doi.org/10.1090/cams/26}
+\bibitem{Levin} J. Levin, Topology and the cosmic microwave background, Phys. Rep. 365, 251--333 (2002). \url{https://doi.org/10.1016/S0370-1573(02)00018-2}
+\bibitem{LuoWang} C. Luo, Y. Wang, Casimir energy and modularity in higher-dimensional conformal field theories, J. High Energy Phys. 07, 028 (2023). \url{https://doi.org/10.1007/JHEP07(2023)028}
+\bibitem{McKean} H.P. McKean, Selberg's trace formula as applied to a compact Riemann surface, Commun. Pure Appl. Math. 25, 225--246 (1972). \url{https://doi.org/10.1002/cpa.3160250302}
+\bibitem{OPS} B. Osgood, R. Phillips, P. Sarnak, Extremals of determinants of Laplacians, J. Funct. Anal. 80, 148--211 (1988). \url{https://doi.org/10.1016/0022-1236(88)90070-5}
+\bibitem{Schmutz} P. Schmutz, Riemann surfaces with shortest geodesic of maximal length, Geom. Funct. Anal. 3, 564--631 (1993). \url{https://doi.org/10.1007/BF01896258}
+\bibitem{Selberg} A. Selberg, Harmonic analysis and discontinuous groups in weakly symmetric Riemannian spaces with applications to Dirichlet series, J. Indian Math. Soc. 20, 47--87 (1956). \url{https://doi.org/10.18311/jims/1956/16985}
+\bibitem{Strohmaier2016} A. Strohmaier, Computation of eigenvalues, spectral zeta functions and zeta-determinants on hyperbolic surfaces, in: \emph{Geometric and Computational Spectral Theory}, Contemp. Math. 700, 177--205 (Amer. Math. Soc., Providence, 2017). \url{https://doi.org/10.1090/conm/700/14187}
+\bibitem{SU} A. Strohmaier, V. Uski, An algorithm for the computation of eigenvalues, spectral zeta functions and zeta-determinants on hyperbolic surfaces, Commun. Math. Phys. 317, 827--869 (2013). \url{https://doi.org/10.1007/s00220-012-1557-1}
+\bibitem{Tucker} W. Tucker, \emph{Validated Numerics: A Short Introduction to Rigorous Computations} (Princeton University Press, Princeton, 2011). \url{https://doi.org/10.1515/9781400838974}
+\bibitem{Wolpert} S.A. Wolpert, Asymptotics of the spectrum and the Selberg zeta function on the space of Riemann surfaces, Commun. Math. Phys. 112, 283--315 (1987). \url{https://doi.org/10.1007/BF01217814}
 \end{thebibliography}
 \end{document}

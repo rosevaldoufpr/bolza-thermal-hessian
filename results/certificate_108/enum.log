@@ -1,0 +1,19 @@
+camada 1: 8 novos, total 9, candidatos 8, raio max 4.7e-38, 0s
+camada 2: 56 novos, total 65, candidatos 64, raio max 1.8e-36, 0s
+camada 3: 392 novos, total 457, candidatos 456, raio max 6.2e-35, 0s
+camada 4: 2736 novos, total 3193, candidatos 3192, raio max 1.7e-33, 0s
+camada 5: 19096 novos, total 22289, candidatos 21880, raio max 4.3e-32, 0s
+camada 6: 132880 novos, total 155169, candidatos 114952, raio max 1.0e-30, 2s
+camada 7: 689296 novos, total 844465, candidatos 398936, raio max 2.0e-29, 11s
+camada 8: 2001528 novos, total 2845993, candidatos 972224, raio max 3.7e-28, 48s
+camada 9: 3466896 novos, total 6312889, candidatos 1769872, raio max 6.9e-27, 135s
+camada 10: 3947328 novos, total 10260217, candidatos 2546576, raio max 1.2e-25, 267s
+camada 11: 3131536 novos, total 13391753, candidatos 3097168, raio max 2.5e-24, 386s
+camada 12: 1768664 novos, total 15160417, candidatos 3374640, raio max 3.6e-23, 471s
+camada 13: 701952 novos, total 15862369, candidatos 3476400, raio max 5.6e-22, 520s
+camada 14: 192768 novos, total 16055137, candidatos 3507120, raio max 1.0e-20, 540s
+camada 15: 34960 novos, total 16090097, candidatos 3512272, raio max 1.4e-19, 547s
+camada 16: 3584 novos, total 16093681, candidatos 3512336, raio max 2.4e-18, 548s
+camada 17: 128 novos, total 16093809, candidatos 3512336, raio max 2.8e-17, 548s
+mind inf total 16093809
+{"D": 17.98, "L": 14.45, "total": 16093809, "sep": 4.39473645387124, "raio_max": 2.796867615978151e-17, "menor_dist_vizinhos": Infinity, "esperado_area": 16089953.159443477, "camadas": 17, "candidatos": 3512336, "tempo_s": 584.0075631141663}
